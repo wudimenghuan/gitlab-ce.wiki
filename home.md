@@ -27,9 +27,15 @@ sudo -u git -H bundle install --deployment --without development test postgres a
 
 ### 1. 使用 marbleqi 制作的[汉化增量补丁包](https://github.com/marbleqi/gitlab-ce-zh)
 
+**注： 使用该汉化补丁包需要重新配置编译资源文件**
+
+```
+sudo gitlab-ctl reconfigure
+```
+
 ---
 
-### 2. 手动汉化
+### 2. 手动导出汉化补丁包汉化
 
 请先使用官方包安装或升级完成，确认当前版本。
 
@@ -67,6 +73,12 @@ sudo patch -d /opt/gitlab/embedded/service/gitlab-rails -p1 < 9-0-zh.diff
 
 ```shell
 sudo gitlab-ctl start
+```
+
+执行重新配置命令
+
+```
+sudo gitlab-ctl reconfigure
 ```
 
 如果汉化中出现问题，请重新安装 GitLab（**注意备份数据**）。
