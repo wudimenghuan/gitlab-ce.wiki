@@ -25,9 +25,11 @@ sudo -u git -H bundle install --deployment --without development test postgres a
 
 ## Omnibus 安装汉化
 
-### 使用 marbleqi 制作的[汉化增量补丁包](https://github.com/marbleqi/gitlab-ce-zh)
+### 1. 使用 marbleqi 制作的[汉化增量补丁包](https://github.com/marbleqi/gitlab-ce-zh)
 
-### 手动汉化
+---
+
+### 2. 手动汉化
 
 请先使用官方包安装或升级完成，确认当前版本。
 
