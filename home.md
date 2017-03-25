@@ -1,7 +1,7 @@
 # 一、汉化指南，基于 [Larry Li 版汉化指南](https://gitlab.com/larryli/gitlab/wikis/home) 修改
 ## (以9-0-stable-zh分支为例)
 
-## 手工安装与升级
+## 源码安装汉化
 
 推荐按照 [gitlab-ce](https://gitlab.com/gitlab-org/gitlab-ce) 源代码中 [doc/install/installation.md](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/install/installation.md) 的内容手工安装 GitLab 中文版本。
 
@@ -23,7 +23,11 @@ sudo -u git -H bundle install --deployment --without development test postgres a
 
 对于升级操作也可以按照相应的 update.md 类似处理即可。
 
-## 官方推荐的 Omnibus 安装
+## Omnibus 安装汉化
+
+### 使用 marbleqi 制作的[汉化增量补丁包](https://github.com/marbleqi/gitlab-ce-zh)
+
+### 手动汉化
 
 请先使用官方包安装或升级完成，确认当前版本。
 
