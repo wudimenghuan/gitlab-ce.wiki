@@ -43,30 +43,30 @@ sudo gitlab-ctl reconfigure
 sudo cat /opt/gitlab/embedded/service/gitlab-rails/VERSION
 ```
 
-并确认当前汉化版本的 VERSION 是否相同。
-
-如果安装版本小于当前汉化版本，请先升级。如果安装版本大于当前汉化版本，请在本项目中提交新的 [issue](https://gitlab.com/xhang/gitlab/issues/new)。
+假设当前版本为***v9.0.0***，并确认汉化版本库是否包含该版本的汉化标签(-zh结尾)。
 
 如果版本相同，首先在本地 clone 仓库。
 
 ```shell
-# GitLab.com 仓库
+# 克隆汉化版本库
 git clone https://gitlab.com/xhang/gitlab.git
+# 如果已经克隆过，则进行更新
+git fetch
 ```
 
-然后比较汉化分支和原分支，导出 patch 用的 diff 文件。
+然后比较汉化标签和原标签，导出 patch 用的 diff 文件。
 
 ```shell
-# 9.0.0 版本的汉化补丁
-git diff origin/9-0-stable..9-0-stable-zh > ../9-0-zh.diff
+# 导出9.0.0 版本的汉化补丁
+git diff v9.0.0 v9.0.0-zh > ../9.0.0-zh.diff
 ```
 
-然后上传 `9-0-zh.diff` 文件到服务器。
+然后上传 `9.0.0-zh.diff` 文件到服务器。
 
 ```shell
 # 停止 gitlab
 sudo gitlab-ctl stop
-sudo patch -d /opt/gitlab/embedded/service/gitlab-rails -p1 < 9-0-zh.diff
+sudo patch -d /opt/gitlab/embedded/service/gitlab-rails -p1 < 9.0.0-zh.diff
 ```
 
 确定没有 .rej 文件，重启 GitLab 即可。
