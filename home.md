@@ -25,27 +25,18 @@ sudo -u git -H bundle install --deployment --without development test postgres a
 
 ## Omnibus 安装汉化
 
-### 1. 使用 marbleqi 制作的[汉化增量补丁包](https://github.com/marbleqi/gitlab-ce-zh)
-
-**注： 使用该汉化补丁包需要重新配置编译资源文件**
-
-```
-sudo gitlab-ctl reconfigure
-```
-
----
-
-### 2. 手动导出汉化补丁包汉化
+### 1. 手动导出汉化补丁包汉化
 
 请先使用官方包安装或升级完成，确认当前版本。
 
 ```shell
-sudo cat /opt/gitlab/embedded/service/gitlab-rails/VERSION
+#获取当前版本
+gitlab_version=$(sudo cat /opt/gitlab/embedded/service/gitlab-rails/VERSION)
 ```
 
 假设当前版本为***v9.0.0***，并确认汉化版本库是否包含该版本的汉化标签(-zh结尾)。
 
-如果版本相同，首先在本地 clone 仓库。
+如果具有相同版本的汉化标签，则首先在本地 clone 仓库。
 
 ```shell
 # 克隆汉化版本库
@@ -58,10 +49,12 @@ git fetch
 
 ```shell
 # 导出9.0.0 版本的汉化补丁
-git diff v9.0.0 v9.0.0-zh > ../9.0.0-zh.diff
+git diff v${gitlab_version} v${gitlab_version}-zh > ../${gitlab_version}-zh.diff
 ```
 
-然后上传 `9.0.0-zh.diff` 文件到服务器。
+执行完毕后将生成当前版本的补丁文件，如 `9.0.0-zh.diff`
+
+导入汉化补丁：
 
 ```shell
 # 停止 gitlab
